@@ -7,8 +7,9 @@
 /* Colours are taken from the logo */
 :root {
     --ink: #42202f;
-    --muted: #75606a;
-    --line: #e4dde0;
+    --muted: #66525c;
+    --line: #b3d5e8;
+    --page: #d8edf9;
     --blue: #74c0ec;
     --yellow: #ffc845;
     --gutter: clamp(16px, 4vw, 48px);
@@ -20,7 +21,7 @@ body {
     flex-direction: column;
     font: 16px/1.5 Rubik, Arial, sans-serif;
     color: var(--ink);
-    background: white;
+    background: var(--page);
 }
 
 main {

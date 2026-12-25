@@ -81,8 +81,6 @@ insert into product values
     (5, 'Green Pet Carrier Bag Accessory', 'Accessory', 129.00, 20, 'bag.png'),
     (6, 'Adjustable Pet Bucket Hat Accessory', 'Accessory', 58.00, 35, 'hat.png');
 
--- 20 more toys and 20 more accessories
--- can be run again, it only fills in missing images
 insert into product ("ProductName", "Category", "Price", "StockQuantity", "Image") values
     ('Carrot Rope Chew Toy', 'Toy', 45.00, 40, 'carrot.png'),
     ('Cotton Rope Tug Toy', 'Toy', 39.00, 60, 'rope-tug.svg'),

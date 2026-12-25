@@ -31,7 +31,7 @@
 .product-photo {
     width: 100%;
     margin-bottom: 12px;
-    background: #f3f1ef;
+    background: white;
 }
 
 /* Multiply lets photos shot on white pick up the tile colour */
