@@ -9,7 +9,7 @@ It is built with HTML, CSS, and JavaScript, and works on both desktop and phone 
 **Live site:** [https://tintunaung124.github.io/Paw-Mart/](https://tintunaung124.github.io/Paw-Mart/)
 
 ## Demo
-![Demo](demo.gif)
+![Demo](frontend/img/demo.gif)
 
 ## How to Install & Run Locally
 
@@ -35,13 +35,13 @@ python -m http.server 8000
 Navigate to the following URL in your web browser:
 [http://localhost:8000](http://localhost:8000)
 
-## Use Your Own Database (Optional)
+## Use Your Own Database
 
 The project is already connected to a Supabase database. To use your own:
 
 1. Create a project at [Supabase](https://supabase.com/).
-2. Open the **SQL Editor**, paste in the contents of `pawmart.sql`, and run it. This creates the tables and adds the products.
-3. Open `supabase.js` and replace the URL and key with the ones from your project's API settings:
+2. Open the **SQL Editor**, paste in the contents of `database/pawmart.sql`, and run it. This creates the tables and adds the products.
+3. Open `frontend/js/supabase.js` and replace the URL and key with the ones from your project's API settings:
 
 ```javascript
 const supabaseUrl = 'YOUR_SUPABASE_URL';

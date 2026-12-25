@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paw Mart</title>
+    <link rel="icon" href="img/paw.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="css/mainstyling.css?v=5">
+</head>
+<body>
+
+<header>
+    <nav>
+        <a class="logo" href="index.html">
+            <img src="img/logo-cropped.png" alt="Paw Mart home">
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="products.html">All products</a></li>
+            <li><a href="products.html?category=Toy">Toys</a></li>
+            <li><a href="products.html?category=Accessory">Accessories</a></li>
+        </ul>
+
+        <form class="search-bar" action="products.html" method="GET" role="search">
+            <input type="search" name="search" placeholder="Search" aria-label="Search products">
+        </form>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Toys and accessories for your pets</h1>
+            <p>Including a rubber chicken that screams when you squeeze it.</p>
+            <a class="btn" href="products.html">See all products</a>
+        </div>
+        <img class="hero-image" src="img/chicken-cutout.webp" alt="Yellow rubber chicken toy with its beak wide open">
+    </section>
+
+    <section class="categories" aria-label="Categories">
+        <a href="products.html?category=Toy">
+            <img src="img/products/cat.png" alt="Plush crab, dolphin, clownfish, whale and starfish toys">
+            <h2>Toys</h2>
+        </a>
+        <a href="products.html?category=Accessory">
+            <img src="img/products/bag.png" alt="Green turtle backpack for pets">
+            <h2>Accessories</h2>
+        </a>
+    </section>
+</main>
+
+<footer>
+    <p>Paw Mart</p>
+</footer>
+
+</body>
+</html>
