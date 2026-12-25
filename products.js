@@ -8,12 +8,30 @@ const search = params.get('search') || '';
 const title = document.getElementById('products-title');
 const grid = document.getElementById('products-grid');
 
+const categoryTitles = { Toy: 'Toys', Accessory: 'Accessories' };
+
 if (category) {
-    title.textContent = `Category: ${category}`;
+    title.textContent = categoryTitles[category] || category;
 } else if (search) {
-    title.textContent = `Search: ${search}`;
-} else {
-    title.textContent = 'All Products';
+    title.textContent = `Results for “${search}”`;
+    document.querySelector('input[name="search"]').value = search;
+}
+
+// Underline the current section in the nav
+if (!search) {
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        const linkCategory = new URL(link.href).searchParams.get('category') || '';
+        if (linkCategory === category) {
+            link.setAttribute('aria-current', 'page');
+        }
+    });
+}
+
+function showMessage(text) {
+    const message = document.createElement('p');
+    message.className = 'message';
+    message.textContent = text;
+    grid.replaceChildren(message);
 }
 
 async function loadProducts() {
@@ -33,12 +51,12 @@ async function loadProducts() {
 
     if (error) {
         console.error(error);
-        grid.textContent = 'Unable to load products.';
+        showMessage('We can’t load the products right now. Please try again later.');
         return;
     }
 
     if (!data || data.length === 0) {
-        grid.textContent = 'No products found.';
+        showMessage('No products found.');
         return;
     }
 
@@ -46,12 +64,22 @@ async function loadProducts() {
         const card = document.createElement('div');
         card.className = 'card';
 
-        const image = document.createElement('img');
-        image.src = `img/products/${encodeURIComponent(product.Image)}`;
-        image.className = 'product-img';
-        image.alt = product.ProductName;
+        const photo = document.createElement('div');
+        photo.className = 'product-photo';
 
-        const name = document.createElement('h4');
+        if (product.Image) {
+            const image = document.createElement('img');
+            image.src = `img/products/${encodeURIComponent(product.Image)}`;
+            image.className = 'product-img';
+            image.alt = product.ProductName;
+            image.loading = 'lazy';
+            photo.appendChild(image);
+        } else {
+            photo.classList.add('no-photo');
+            photo.textContent = 'No photo yet';
+        }
+
+        const name = document.createElement('h2');
         name.textContent = product.ProductName;
 
         const price = document.createElement('div');
@@ -60,13 +88,15 @@ async function loadProducts() {
 
         const stock = document.createElement('div');
         stock.className = 'stock';
-        stock.textContent = `Stock: ${product.StockQuantity}`;
+        stock.textContent = product.StockQuantity > 0
+            ? `${product.StockQuantity} in stock`
+            : 'Out of stock';
 
         const button = document.createElement('button');
         button.className = 'btn';
-        button.textContent = 'Add to Cart';
+        button.textContent = 'Add to cart';
 
-        card.append(image, name, price, stock, button);
+        card.append(photo, name, price, stock, button);
         grid.appendChild(card);
     });
 }

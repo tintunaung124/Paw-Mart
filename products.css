@@ -1,115 +1,99 @@
 .products-container {
-    max-width: 1200px;
-    margin: 40px auto;
-    padding: 20px;
+    width: 100%;
+    padding: 32px var(--gutter) 72px;
 }
 
 .products-title {
-    font-size: 28px;
-    margin-bottom: 25px;
-    color: #800020;
+    margin-bottom: 24px;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
 }
 
-.product-img {
-    height: 120px;
-    width: 100%;
-    object-fit: contain;
-    margin-bottom: 12px;
-}
-
-
-/* grid layout */
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 40px 24px;
 }
 
-/* product card */
+.message {
+    grid-column: 1 / -1;
+}
+
 .card {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    text-align: center;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
-.card h4 {
-    margin-bottom: 8px;
+.product-photo {
+    width: 100%;
+    margin-bottom: 12px;
+    background: #f3f1ef;
+}
+
+/* Multiply lets photos shot on white pick up the tile colour */
+.product-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 10%;
+    mix-blend-mode: multiply;
+}
+
+.no-photo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.card h2 {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.35;
 }
 
 .price {
-    font-weight: bold;
-    color: #800020;
-    margin: 10px 0;
+    margin-top: 6px;
+    font-size: 20px;
+    font-weight: 700;
 }
 
 .stock {
+    margin-bottom: 14px;
     font-size: 14px;
-    color: gray;
-    margin-bottom: 10px;
+    color: var(--muted);
 }
 
-.btn {
-    background: #800020;
-    color: white;
-    border: none;
-    padding: 8px 14px;
-    border-radius: 6px;
-    cursor: pointer;
+.card .btn {
+    margin-top: auto;
 }
 
-.btn:hover {
-    opacity: 0.9;
-}
-
-@media (max-width: 700px) {
+@media (max-width: 760px) {
     .products-container {
-        margin: 20px auto;
-        padding: 16px;
+        padding-top: 20px;
     }
 
     .products-title {
-        font-size: 24px;
-        margin-bottom: 18px;
+        margin-bottom: 16px;
+        font-size: 28px;
     }
 
     .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        gap: 28px 12px;
     }
 
-    .card {
-        padding: 12px 10px;
-        border-radius: 10px;
-    }
-
-    .product-img {
-        height: 96px;
-        margin-bottom: 8px;
-    }
-
-    .card h4 {
-        min-height: 36px;
-        margin-bottom: 4px;
-        font-size: 15px;
-        line-height: 1.2;
-    }
-
-    .price {
-        margin: 8px 0;
+    .card h2 {
         font-size: 15px;
     }
 
-    .stock {
-        margin-bottom: 8px;
-        font-size: 12px;
-    }
-
-    .btn {
+    .card .btn {
         width: 100%;
-        min-height: 42px;
-        padding: 8px 6px;
-        font-size: 13px;
+        padding-inline: 8px;
     }
 }

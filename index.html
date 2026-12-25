@@ -4,50 +4,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Paw Mart</title>
+    <link rel="icon" href="img/paw.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
     <link rel="stylesheet" href="mainstyling.css">
 </head>
 <body>
 
 <header>
     <nav>
-        <div class="logo">
-            <img src="img/logo.png" alt="Logo">
-        </div>
+        <a class="logo" href="index.html">
+            <img src="img/logo-cropped.png" alt="Paw Mart home">
+        </a>
 
         <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li class="dropdown">
-                <a href="#">Products ▾</a>
-                <ul class="dropdown-menu">
-                    <li><a href="products.html">All</a></li>
-                    <li><a href="products.html?category=Toy">Toy</a></li>
-                    <li><a href="products.html?category=Accessory">Accessory</a></li>
-                </ul>
-            </li>
+            <li><a href="products.html">All products</a></li>
+            <li><a href="products.html?category=Toy">Toys</a></li>
+            <li><a href="products.html?category=Accessory">Accessories</a></li>
         </ul>
 
-        <div class="search-bar">
-            <form action="products.html" method="GET">
-                <input type="text" name="search" placeholder="Search products...">
-            </form>
-        </div>
+        <form class="search-bar" action="products.html" method="GET" role="search">
+            <input type="search" name="search" placeholder="Search" aria-label="Search products">
+        </form>
     </nav>
 </header>
 
-<section class="hero">
-    <div class="text-container">
-        <h1>Everything Your Pet Needs,</h1>
-        <h1><strong>All in One Place</strong></h1>
-        <p class="subtitle">
-            Food, toys, and accessories your pets will love delivered with care 💕
-        </p>
-        <img src="img/paw.png" class="paw-img" alt="paw">
-    </div>
+<main>
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Toys and accessories for your pets</h1>
+            <p>Including a rubber chicken that screams when you squeeze it.</p>
+            <a class="btn" href="products.html">See all products</a>
+        </div>
+        <img class="hero-image" src="img/chicken-cutout.webp" alt="Yellow rubber chicken toy with its beak wide open">
+    </section>
 
-    <div class="hero-image">
-        <img src="img/homepic.png" alt="Cute Pet">
-    </div>
-</section>
+    <section class="categories" aria-label="Categories">
+        <a href="products.html?category=Toy">
+            <img src="img/products/cat.png" alt="Plush crab, dolphin, clownfish, whale and starfish toys">
+            <h2>Toys</h2>
+        </a>
+        <a href="products.html?category=Accessory">
+            <img src="img/products/bag.png" alt="White dog wearing a green turtle backpack">
+            <h2>Accessories</h2>
+        </a>
+    </section>
+</main>
+
+<footer>
+    <p>Paw Mart</p>
+</footer>
 
 </body>
 </html>

@@ -57,11 +57,11 @@ Then open [http://localhost:8000](http://localhost:8000) in your browser.
 ## How to use the store
 
 1. Open the home page.
-2. Select **Products > All** to view the complete catalog.
-3. Select **Toy** or **Accessory** to filter products by category.
+2. Select **All products** to view the complete catalog.
+3. Select **Toys** or **Accessories** to filter products by category.
 4. Enter a product name in the search box and press `Enter` to search.
 
-The **Add to Cart** button is a visual placeholder. The project does not yet store a cart or submit orders.
+The **Add to cart** button is a visual placeholder. The project does not yet store a cart or submit orders.
 
 ## Project structure
 

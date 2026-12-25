@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Products - Paw Store</title>
+    <title>Products - Paw Mart</title>
+    <link rel="icon" href="img/paw.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
     <link rel="stylesheet" href="mainstyling.css">
     <link rel="stylesheet" href="products.css">
 </head>
@@ -11,42 +15,33 @@
 
 <header>
     <nav>
-        <div class="logo">
-            <a href="index.html">
-                <img src="img/logo.png" alt="Logo">
-            </a>
-        </div>
+        <a class="logo" href="index.html">
+            <img src="img/logo-cropped.png" alt="Paw Mart home">
+        </a>
 
         <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-
-            <li class="dropdown">
-                <a href="#">Products ▾</a>
-                <ul class="dropdown-menu">
-                    <li><a href="products.html">All</a></li>
-                    <li><a href="products.html?category=Toy">Toy</a></li>
-                    <li><a href="products.html?category=Accessory">Accessory</a></li>
-                </ul>
-            </li>
+            <li><a href="products.html">All products</a></li>
+            <li><a href="products.html?category=Toy">Toys</a></li>
+            <li><a href="products.html?category=Accessory">Accessories</a></li>
         </ul>
 
-        <div class="search-bar">
-            <form action="products.html" method="GET">
-                <input type="text" name="search" placeholder="Search products...">
-            </form>
-        </div>
+        <form class="search-bar" action="products.html" method="GET" role="search">
+            <input type="search" name="search" placeholder="Search" aria-label="Search products">
+        </form>
     </nav>
 </header>
 
-<div class="products-container">
-    <h2 class="products-title" id="products-title">
-        All Products
-    </h2>
+<main class="products-container">
+    <h1 class="products-title" id="products-title">All products</h1>
 
     <div class="grid" id="products-grid">
-        <p>Loading products...</p>
+        <p class="message">Loading products...</p>
     </div>
-</div>
+</main>
+
+<footer>
+    <p>Paw Mart</p>
+</footer>
 
 <script type="module" src="products.js"></script>
 
