@@ -50,6 +50,4 @@ const supabaseKey = 'YOUR_SUPABASE_PUBLISHABLE_KEY';
 
 Only use the publishable key. Never put a secret or service-role key in this file, because anyone visiting the site can read it.
 
-## Current Limitations
 
-The **Add to cart** button does not work yet. The site does not have a cart or checkout.
