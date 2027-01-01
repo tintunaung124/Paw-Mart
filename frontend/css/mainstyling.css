@@ -130,7 +130,7 @@ nav {
 .hero-text {
     position: relative;
     z-index: 1;
-    width: 54%;
+    width: 48%;
     max-width: 680px;
 }
 
@@ -152,10 +152,10 @@ nav {
 .hero-image {
     position: absolute;
     top: 5%;
-    right: 14%;
-    height: 215%;
+    right: clamp(0px, 16vw - 90px, 12%);
+    height: min(155%, 100vw);
     max-width: none;
-    transform: rotate(9deg);
+    transform: rotate(4deg);
     transform-origin: 50% 0;
 }
 
@@ -238,9 +238,9 @@ footer {
     }
 
     .hero-image {
-        top: 270px;
-        right: 16%;
-        height: 760px;
+        top: 296px;
+        right: 10%;
+        height: 540px;
     }
 
     .categories {
@@ -259,6 +259,6 @@ footer {
 
 @media (max-width: 360px) {
     .hero-image {
-        top: 296px;
+        top: 312px;
     }
 }
